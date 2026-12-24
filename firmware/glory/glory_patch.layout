@@ -1,0 +1,5 @@
+00000000:0007dfff code_untouched
+0007e000:0007efff nvfs_table
+0007f000:00099fff assets_before
+0009a000:0009bfff splash_jpegs
+0009c000:000fffff assets_after
