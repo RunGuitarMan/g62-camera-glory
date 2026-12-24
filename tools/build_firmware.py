@@ -17,8 +17,10 @@ WELCOME_OFF, WELCOME_MAX = 0x9B039, 3705
 
 
 def main():
-    welcome_img = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO_ROOT, "assets/glory_splashes/welcome_160x80.png")
-    goodbye_img = sys.argv[2] if len(sys.argv) > 2 else os.path.join(REPO_ROOT, "assets/glory_splashes/goodbye_160x80.png")
+    default_welcome = os.path.join(REPO_ROOT, "assets/glory_splashes/welcome_160x80.png")
+    default_goodbye = os.path.join(REPO_ROOT, "assets/glory_splashes/goodbye_160x80.png")
+    welcome_img = sys.argv[1] if len(sys.argv) > 1 else default_welcome
+    goodbye_img = sys.argv[2] if len(sys.argv) > 2 else default_goodbye
 
     stock = bytearray(open(STOCK_ROM, "rb").read())
     assert len(stock) == 1048576 and stock[4:8] == b"BLDR"
@@ -27,6 +29,11 @@ def main():
     qb, goodbye_jpg = encode_fitting_slot(goodbye_img, GOODBYE_MAX)
     print(f"WELCOME: Q={qw}, {len(welcome_jpg)}/{WELCOME_MAX} B")
     print(f"GOODBYE: Q={qb}, {len(goodbye_jpg)}/{GOODBYE_MAX} B")
+
+    if os.path.abspath(welcome_img) == os.path.abspath(default_welcome):
+        open(os.path.join(REPO_ROOT, "assets/glory_splashes/welcome_160x80_hw.jpg"), "wb").write(welcome_jpg)
+    if os.path.abspath(goodbye_img) == os.path.abspath(default_goodbye):
+        open(os.path.join(REPO_ROOT, "assets/glory_splashes/goodbye_160x80_hw.jpg"), "wb").write(goodbye_jpg)
 
     patched = bytearray(stock)
     patched[0x7EC54:0x7EC58] = struct.pack("<I", len(goodbye_jpg))
